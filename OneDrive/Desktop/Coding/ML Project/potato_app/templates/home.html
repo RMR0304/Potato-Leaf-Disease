@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Potato Disease Detection</title>
+    <link rel="icon" href="{{ url_for('static', filename='/assets/Logo.png') }}" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141E30, #243B55);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            animation: fadeIn 1.8s ease-in-out;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #00ffcc, #0072ff);
+        }
+
+        /* Floating glow circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 198, 255, 0.2);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .circle1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+        }
+
+        .circle2 {
+            width: 300px;
+            height: 300px;
+            bottom: 10%;
+            right: 10%;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Background Effects -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="hero">
+
+    <h1>🥔 Potato Disease Detection</h1>
+
+    <p>
+        Detect potato leaf diseases instantly using AI.<br>
+        Get insights on symptoms, causes, and prevention methods.
+    </p>
+
+    <a href="/upload">
+        <button class="btn">🚀 Start Exploring</button>
+    </a>
+
+</div>
+
+</body>
+</html>

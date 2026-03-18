@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Image</title>
+    <link rel="icon" href="{{ url_for('static', filename='/assets/Logo.png') }}" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141E30, #243B55);
+            min-height: 100vh;
+
+            /* PERFECT CENTERING */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #00c6ff;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+
+            /* 🔥 FIX ALIGNMENT */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            height: 120px;
+            text-align: center;
+        }
+        label.upload-box {
+             width: 100%;
+        }
+        .upload-box:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: #00ffcc;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #00ffcc, #0072ff);
+        }
+
+        .upload-box p {
+            margin: 5px 0;
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        #preview-image {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        #preview-image:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+
+        <div class="icon">📤</div>
+        <h2>Upload Leaf Image</h2>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+
+            <label for="file-upload" class="upload-box">
+                <p><b>Click to Upload</b> or Drag & Drop</p>
+                <p style="font-size: 13px; opacity: 0.7;">JPG, PNG supported</p>
+            </label>
+
+            <input id="file-upload" type="file" name="image" required>
+
+            <img id="preview-image" style="display:none; width:100%; border-radius:10px; margin-bottom:15px;">
+
+            <button class="btn">🔍 Analyze Image</button>
+        </form>
+
+    </div>
+</div>
+<script>
+    const fileInput = document.getElementById("file-upload");
+    const preview = document.getElementById("preview-image");
+
+    fileInput.addEventListener("change", function() {
+        const file = this.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+            }
+
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+</body>
+</html>
